@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "rewrite-in-rust",
+      "kind": "workflow",
+      "requires": [],
+      "description": "Guide a behavior-preserving migration of an existing codebase to Rust, from source analysis through parity verification and cutover. Use for an actual port, not ordinary Rust maintenance."
+    },
+    {
+      "name": "rir-analyze",
+      "kind": "stage",
+      "requires": [
+        "rewrite-in-rust"
+      ],
+      "description": "Analyze an existing application before a Rust migration: interfaces, dependencies, state, deployment constraints and the smallest useful migration boundary."
+    },
+    {
+      "name": "rir-characterize",
+      "kind": "stage",
+      "requires": [
+        "rir-analyze"
+      ],
+      "description": "Build a behavior inventory and executable characterization tests for a source application before replacing it with Rust."
+    },
+    {
+      "name": "rir-design",
+      "kind": "stage",
+      "requires": [
+        "rir-characterize"
+      ],
+      "description": "Plan a Rust migration using explicit ownership, compatibility boundaries, dependency choices and incremental vertical slices."
+    },
+    {
+      "name": "rir-port",
+      "kind": "stage",
+      "requires": [
+        "rir-design"
+      ],
+      "description": "Implement a scoped Rust migration slice while preserving observable behavior and documenting source-language semantic differences."
+    },
+    {
+      "name": "rir-verify",
+      "kind": "stage",
+      "requires": [
+        "rir-port"
+      ],
+      "description": "Verify a Rust port against the source behavior, with differential tests, failure cases, representative performance measurements and explicit evidence limits."
+    },
+    {
+      "name": "rir-cutover",
+      "kind": "stage",
+      "requires": [
+        "rir-verify"
+      ],
+      "description": "Prepare and execute an authorized rollout of a verified Rust replacement, including packaging, data compatibility, observability and rollback."
+    },
+    {
+      "name": "rir-ownership",
+      "kind": "practice",
+      "requires": [],
+      "description": "Resolve ownership, lifetime and data-model decisions while translating another language into idiomatic Rust."
+    },
+    {
+      "name": "rir-boundaries",
+      "kind": "practice",
+      "requires": [],
+      "description": "Preserve CLI, HTTP, serialization, persistence and error contracts when implementing Rust replacements."
+    },
+    {
+      "name": "rir-concurrency",
+      "kind": "practice",
+      "requires": [],
+      "description": "Choose and verify synchronous, threaded or async execution for a Rust port, including cancellation, backpressure and shutdown."
+    },
+    {
+      "name": "rir-ffi",
+      "kind": "practice",
+      "requires": [],
+      "description": "Design and review native-library and unsafe boundaries needed during a Rust migration, with explicit ownership and ABI contracts."
+    },
+    {
+      "name": "rir-performance",
+      "kind": "practice",
+      "requires": [],
+      "description": "Measure whether a Rust rewrite meets its stated performance and resource goals using comparable workloads rather than language assumptions."
+    }
+  ]
+}
