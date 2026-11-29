@@ -5,6 +5,10 @@ description: "Measure whether a Rust rewrite meets its stated performance and re
 
 # Performance evidence
 
+Read [the decision guide and tested examples](../../guides/rust/performance.md)
+when applying this skill. Use its defaults as starting points and record source
+evidence when choosing an exception.
+
 Use when speed, latency, memory, startup or deployment size is a migration goal.
 Input: source baseline, workload and acceptance thresholds.
 Output: reproducible measurements in `artifacts/verification.md`.

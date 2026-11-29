@@ -8,8 +8,21 @@ description: "Guide a behavior-preserving migration of an existing codebase to R
 Start by reading the user's requested scope, repository instructions, Git state,
 and any existing migration artifacts. Preserve ongoing work. If this bundle was
 initialized by the CLI, `migration.json` identifies the source; `artifacts/`
-contains the working evidence. Do not infer authority to deploy from authority
+contains the working evidence. Write specifications and the dependency roadmap
+in `.arf/` using [ARF format](../../guides/arf-format.md). The initial ARF files
+are drafts, not source findings. ARF uses an ordinary folder, never a dedicated
+branch or worktree. Do not infer authority to deploy from authority
 to implement. The tool creates a workspace, not a finished translation.
+
+## Rust engineering decisions
+
+Use the [Rust library migration playbook](../../guides/rust/index.md) as the
+knowledge map. For a library, start with public API, ownership, errors and
+caller-level testing; load concurrency, FFI and performance when relevant.
+Apply the examples to the actual source contracts rather than copying their
+simplifications into production. Record concrete signatures, invariants,
+dependency decisions and verification in the ARF specs. Resolve Rust design
+questions while planning, not only after implementation hits a compiler error.
 
 ## Route by evidence, not by elapsed steps
 
@@ -31,6 +44,15 @@ practice skills, linked by the stage skills, rather than the entire bundle.
 The goal is the requested Rust implementation. Scope may include a full rewrite
 or an incremental component replacement. Make a smaller-first recommendation
 when evidence supports it without substituting your own goal for the user's.
+
+## Planning handoff
+
+If the user requests specs and a roadmap, complete analysis, characterization
+and design to the depth needed for that handoff; do not start implementation.
+Replace the initial migration draft with bounded specs and dependency-ordered
+roadmap steps. Run `arf check` and, once ready, `arf check --ready`. Report any
+unavailable validation or unresolved source questions. For a requested rewrite,
+continue into implementation using those same plans.
 
 ## Completion contract
 

@@ -5,6 +5,10 @@ description: "Design and review native-library and unsafe boundaries needed duri
 
 # Unsafe and FFI boundaries
 
+Read [the decision guide and tested examples](../../guides/rust/ffi.md)
+when applying this skill. Use its defaults as starting points and record source
+evidence when choosing an exception.
+
 Read only when retaining native code, an ABI, hardware access or a demonstrated
 unsafe requirement. Input: foreign signatures and allocation/lifetime rules.
 Output: minimal binding boundary, safety argument and boundary tests.

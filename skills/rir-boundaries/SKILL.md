@@ -5,6 +5,10 @@ description: "Preserve CLI, HTTP, serialization, persistence and error contracts
 
 # Errors and external boundaries
 
+Read [the decision guide and tested examples](../../guides/rust/errors.md)
+when applying this skill. Use its defaults as starting points and record source
+evidence when choosing an exception.
+
 Input: externally visible contracts and trust boundaries. Output: typed
 adapters, error policy and compatibility tests.
 

@@ -14,6 +14,15 @@ fn binary_embeds_bundle_and_json_reports_actual_initialization_state() {
         vec!["tree", "--json"],
         vec!["validate", "--json"],
         vec!["guide", "python", "--json"],
+        vec!["guide", "rust", "--json"],
+        vec!["guide", "library-api", "--json"],
+        vec!["guide", "ownership", "--json"],
+        vec!["guide", "errors", "--json"],
+        vec!["guide", "concurrency", "--json"],
+        vec!["guide", "dependencies", "--json"],
+        vec!["guide", "ffi", "--json"],
+        vec!["guide", "testing", "--json"],
+        vec!["guide", "performance", "--json"],
         vec!["skill", "rir-analyze", "--json"],
     ] {
         let result = run(&args);
@@ -42,6 +51,10 @@ fn binary_embeds_bundle_and_json_reports_actual_initialization_state() {
     assert_eq!(json["data"]["state"], "not_started");
     assert_eq!(json["data"]["code_converted"], false);
     assert!(tmp.path().join("migration/AGENTS.md").is_file());
+    let exported = fs::read_to_string(tmp.path().join("migration/guides/rust/errors.md")).unwrap();
+    let guide_output = run(&["guide", "errors", "--json"]);
+    let guide: serde_json::Value = serde_json::from_slice(&guide_output.stdout).unwrap();
+    assert_eq!(guide["data"]["content"].as_str().unwrap(), exported);
     assert_eq!(fs::read_dir(tmp.path().join("source")).unwrap().count(), 0);
     assert!(
         !run(&[

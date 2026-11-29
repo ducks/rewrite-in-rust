@@ -9,6 +9,8 @@ Input: slice plan and its contract IDs. Output: working Rust code plus recorded
 verification and remaining gaps in `artifacts/progress.md`.
 
 Read the relevant [source-language guide](../../guides/languages/index.md).
+Use the [Rust playbook](../../guides/rust/index.md) for the decision at hand;
+its code examples are tested patterns, not a replacement for source contracts.
 Start with the smallest runnable slice. Preserve boundary behavior while using
 Rust types and ownership internally. Do not mechanically reproduce class trees,
 global mutable state or dynamic dictionaries when a simpler model fits.

@@ -16,7 +16,7 @@ enum Command {
     Tree,
     /// Print a bundled SKILL.md by its exact name.
     Skill { name: String },
-    /// Read a source-language guide or the tool-alternatives map.
+    /// Read a source-language, Rust practice, or crate-alternatives guide.
     Guide {
         #[arg(value_enum)]
         topic: Guide,
@@ -66,6 +66,15 @@ enum Guide {
     Shell,
     Ruby,
     Tools,
+    Rust,
+    LibraryApi,
+    Ownership,
+    Errors,
+    Concurrency,
+    Dependencies,
+    Ffi,
+    Testing,
+    Performance,
 }
 fn json(kind: &str, data: impl serde::Serialize) -> Result<(), Box<dyn std::error::Error>> {
     let mut out = std::io::stdout().lock();
@@ -115,6 +124,15 @@ fn run(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
                 Guide::Shell => "languages/shell",
                 Guide::Ruby => "languages/ruby",
                 Guide::Tools => "tool-alternatives",
+                Guide::Rust => "rust/index",
+                Guide::LibraryApi => "rust/library-api",
+                Guide::Ownership => "rust/ownership",
+                Guide::Errors => "rust/errors",
+                Guide::Concurrency => "rust/concurrency",
+                Guide::Dependencies => "rust/dependencies",
+                Guide::Ffi => "rust/ffi",
+                Guide::Testing => "rust/testing",
+                Guide::Performance => "rust/performance",
             };
             let content = rir::content(&format!("guides/{file}.md"))?;
             if args.json {

@@ -5,6 +5,10 @@ description: "Choose and verify synchronous, threaded or async execution for a R
 
 # Concurrency and async
 
+Read [the decision guide and tested examples](../../guides/rust/concurrency.md)
+when applying this skill. Use its defaults as starting points and record source
+evidence when choosing an exception.
+
 Read only when the source has concurrency or the target workload requires it.
 Input: scheduling, ordering and resource constraints. Output: a concurrency
 model plus tests for lifecycle and overload behavior.

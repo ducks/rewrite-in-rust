@@ -1,3 +1,6 @@
+#[doc(hidden)]
+pub mod practice_examples;
+
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashSet,
@@ -147,7 +150,9 @@ pub fn initialize(source: &Path, output: &Path, language: &str) -> Result<Initia
         .tempdir_in(&parent)
         .map_err(|_| Error::Write)?;
     for (path, text) in FILES {
-        let path = if let Some(name) = path.strip_prefix("templates/") {
+        let path = if let Some(name) = path.strip_prefix("templates/arf/") {
+            stage.path().join(".arf").join(name)
+        } else if let Some(name) = path.strip_prefix("templates/") {
             stage.path().join("artifacts").join(name)
         } else {
             stage.path().join(path)
@@ -176,6 +181,8 @@ pub fn initialize(source: &Path, output: &Path, language: &str) -> Result<Initia
             "Read migration.json for the source path and language, then start with\n",
             "skills/rewrite-in-rust/SKILL.md. Read source repository instructions too.\n",
             "Artifacts start pending: initialization has not inspected or converted code.\n",
+            "Author plans in .arf/specs/ and .arf/roadmap.arf using guides/arf-format.md.\n",
+            "Validate with arf check; do not create a branch/worktree for .arf storage.\n",
             "Record the source baseline before implementation. Keep Rust implementation\n",
             "under rust/ here unless the user chooses another layout. Preserve the original.\n",
             "Do not deploy, publish or mutate external services without authorization.\n"
@@ -224,6 +231,9 @@ mod tests {
         assert!(result.source_revision.is_none());
         assert!(output.join("skills/rewrite-in-rust/SKILL.md").is_file());
         assert!(output.join("artifacts/contracts.md").is_file());
+        assert!(output.join(".arf/roadmap.arf").is_file());
+        assert!(output.join(".arf/specs/migration.arf").is_file());
+        assert!(!output.join(".arf/.git").exists());
         assert_eq!(
             fs::read_to_string(source.join("keep.py")).unwrap(),
             "original content"

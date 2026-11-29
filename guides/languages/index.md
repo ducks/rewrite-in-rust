@@ -16,3 +16,7 @@ These are migration checklists, not exhaustive language tutorials. Pin the
 source runtime version. Language/library behavior can vary by version or mode;
 resolve ambiguous semantics through source tests and authoritative documentation.
 See [tool alternatives](../tool-alternatives.md) for capability mappings.
+
+Use the [Rust decision playbook](../rust/index.md) alongside these language
+guides. The language guide identifies semantic traps; the Rust guides explain
+the target design choices and provide executable examples.

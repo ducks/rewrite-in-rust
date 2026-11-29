@@ -5,6 +5,10 @@ description: "Verify a Rust port against the source behavior, with differential 
 
 # Verify the port
 
+Read [the decision guide and tested examples](../../guides/rust/testing.md)
+when applying this skill. Use its defaults as starting points and record source
+evidence when choosing an exception.
+
 Input: implemented slices and characterization harness.
 Output: `artifacts/verification.md` with commands, results and contract coverage.
 

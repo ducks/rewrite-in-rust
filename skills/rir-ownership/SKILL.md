@@ -5,6 +5,10 @@ description: "Resolve ownership, lifetime and data-model decisions while transla
 
 # Ownership and data models
 
+Read [the decision guide and tested examples](../../guides/rust/ownership.md)
+when applying this skill. Use its defaults as starting points and record source
+evidence when choosing an exception.
+
 Input: source object/data graph and the Rust boundary being designed.
 Output: ownership choices and tests of the affected invariants.
 
