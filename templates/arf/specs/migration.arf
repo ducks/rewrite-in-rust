@@ -1,0 +1,17 @@
+schema_version = 2
+status = "draft"
+what = "Migrate the requested source scope to Rust"
+why = "Establish the user's migration goals from source evidence"
+how = "Analyze source, characterize contracts, and design bounded migration slices"
+backup = "Keep the source implementation available until parity and rollout are verified"
+
+[context]
+scope = ["Determine the requested migration boundary during analysis"]
+non_goals = ["Claiming initialization has analyzed or converted the source"]
+inputs = "Source path and language in migration.json; requirements and source contracts"
+outputs = "A reviewed Rust migration plan with measurable behavioral acceptance criteria"
+acceptance = ["Replace this draft with source-backed specifications for each migration slice"]
+tests = ["Record contract-specific comparison commands and expected observable outcomes"]
+evidence = []
+risks = ["Compatibility and integration constraints are unknown before source inspection"]
+open_questions = ["Record source baseline, scope, contracts and migration goals before marking ready"]

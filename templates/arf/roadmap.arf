@@ -1,0 +1,10 @@
+schema_version = 2
+status = "draft"
+what = "Plan the requested Rust migration"
+why = "Preserve observable behavior while meeting the user's migration goals"
+
+[[steps]]
+order = 1
+spec = "migration"
+summary = "Replace this draft with bounded, source-backed migration slices"
+depends_on = []
