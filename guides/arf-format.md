@@ -69,10 +69,10 @@ in `artifacts/progress.md`; ARF readiness does not mean implementation is done.
 
 Run `arf --project PATH check`, then `check --ready` when the handoff is ready.
 The schema-2 ARF binary is required (older releases track reasoning instead).
-Install the tested public revision:
+Install ARF from crates.io:
 
 ```sh
-cargo install --git https://github.com/ducks/arf --rev ec5e158e50d449ae954e44db856ec0cf67a00f1a --locked arf-cli
+cargo install arf-cli
 ```
 
 No sibling checkout is needed by this tool at build or runtime. If ARF is not

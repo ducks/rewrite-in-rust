@@ -209,11 +209,10 @@ request implementation to continue through porting and verification.
 ARF owns the planning contract; this tool bundles a documented snapshot in
 [guides/arf-format.md](guides/arf-format.md). The Rust binary has no local path
 dependency or automatic model calls. ARF validation is optional for using the
-CLI, but requires the schema-2 implementation. Install the tested revision from
-the public repository (older crates.io releases use a different format):
+CLI, but requires the schema-2 implementation. Install ARF from crates.io:
 
 ```sh
-cargo install --git https://github.com/ducks/arf --rev ec5e158e50d449ae954e44db856ec0cf67a00f1a --locked arf-cli
+cargo install arf-cli
 ```
 
 Then validate the generated workspace:
@@ -229,7 +228,7 @@ with the project. Neither tool creates a dedicated ARF branch or worktree.
 Readiness is distinct from implementation status and correctness. Evidence and
 execution results remain in `artifacts/`; `.arf/` is the authoritative plan.
 
-To test compatibility against the pinned ARF binary, after building this tool:
+To test compatibility against the installed ARF binary, after building this tool:
 
 ```sh
 cargo build --locked
