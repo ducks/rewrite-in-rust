@@ -208,7 +208,15 @@ request implementation to continue through porting and verification.
 
 ARF owns the planning contract; this tool bundles a documented snapshot in
 [guides/arf-format.md](guides/arf-format.md). The Rust binary has no local path
-dependency or automatic model calls. With the redesigned `arf` installed:
+dependency or automatic model calls. ARF validation is optional for using the
+CLI, but requires the schema-2 implementation. Install the tested revision from
+the public repository (older crates.io releases use a different format):
+
+```sh
+cargo install --git https://github.com/ducks/arf --rev ec5e158e50d449ae954e44db856ec0cf67a00f1a --locked arf-cli
+```
+
+Then validate the generated workspace:
 
 ```sh
 arf --project ./migration check
@@ -221,11 +229,14 @@ with the project. Neither tool creates a dedicated ARF branch or worktree.
 Readiness is distinct from implementation status and correctness. Evidence and
 execution results remain in `artifacts/`; `.arf/` is the authoritative plan.
 
-To test compatibility against an actual ARF binary, after building both tools:
+To test compatibility against the pinned ARF binary, after building this tool:
 
 ```sh
-python3 scripts/check-arf.py --arf ../arf/target/debug/arf
+cargo build --locked
+python3 scripts/check-arf.py --arf "$(command -v arf)"
 ```
 
 This integration check is local, performs no model calls, and leaves the source
-untouched. It needs the ARF schema 2 redesign, not an older published binary.
+untouched. No sibling checkout is required. If ARF is unavailable, continue
+using the bundled format guide and explicitly report ARF validation as not run;
+`rewrite-in-rust validate` checks the bundle, not generated ARF plans.
