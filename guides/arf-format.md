@@ -68,7 +68,12 @@ boundaries, not a fixed number of phases. Track execution results separately
 in `artifacts/progress.md`; ARF readiness does not mean implementation is done.
 
 Run `arf --project PATH check`, then `check --ready` when the handoff is ready.
-The redesigned ARF binary is required (older releases track reasoning instead).
-ARF can be installed from its local checkout with `cargo install --path .`.
+The schema-2 ARF binary is required (older releases track reasoning instead).
+Install ARF from crates.io:
+
+```sh
+cargo install arf-cli
+```
+
 No sibling checkout is needed by this tool at build or runtime. If ARF is not
 available, explicitly report its validation as not run.
