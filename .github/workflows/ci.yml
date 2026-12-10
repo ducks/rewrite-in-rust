@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Rust and migration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust tooling
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Lint
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Test CLI and executable guides
+        run: cargo test --locked
+      - name: Validate skill bundle
+        run: |
+          cargo run --locked -- validate
+          python3 scripts/validate-skills.py
+      - name: Check Python-to-Rust parity
+        run: |
+          cargo fetch --locked --manifest-path examples/parity/rust/Cargo.toml
+          python3 examples/parity/compare.py
+      - name: Verify distributable package
+        run: cargo package --locked
+      - name: Install ARF validator
+        run: cargo install arf-cli
+      - name: Check generated ARF plans
+        run: python3 scripts/check-arf.py --arf "$(command -v arf)"
